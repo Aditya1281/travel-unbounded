@@ -7,7 +7,6 @@ export const metadata: Metadata = {
     "Discover thoughtfully designed India and international journeys with Travel Unbounded. Explore Kerala, Ladakh, Kenya, Vietnam, Sri Lanka and more.",
 };
 
-import { destinations } from "@/data/destinations";
 
 
 
