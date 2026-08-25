@@ -1,36 +1,287 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Travel Unbounded
 
-## Getting Started
+A responsive travel company website built as part of the Travel Unbounded Full Stack Web Developer Assignment (Phase 1).
 
-First, run the development server:
+## Tech Stack
 
-```bash
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- MongoDB Atlas
+- Mongoose
+- Next.js App Router
+- Next.js API Routes
+
+## Features
+
+### Home Page
+
+- Experiential travel hero section
+- India destinations:
+  - Kerala
+  - Himachal Pradesh
+  - Ladakh
+  - Andaman
+  - Goa
+- International destinations:
+  - Kenya
+  - Vietnam
+  - Tanzania
+  - Iceland
+  - Sri Lanka
+- Destination cards with images, descriptions, starting prices and enquiry buttons
+- Responsive layout
+- Call-to-action sections
+
+### About Page
+
+- Company story
+- Office locations:
+  - Bengaluru Headquarters
+  - Kochi Kerala Office
+  - Nairobi Kenya Office
+- Why Choose Us section
+- Personally vetted experiences
+- Local guides
+- Custom itineraries
+- 24x7 support
+
+### Contact / Enquiry Page
+
+The enquiry form includes:
+
+- Full Name
+- Country Code
+- Contact Number
+- Email
+- Date of Travel
+- Number of People
+- Hotel Category
+- Number of Children
+
+The form includes:
+
+- Required field validation
+- Email validation
+- Phone number validation
+- Future travel date validation
+- Number of people validation
+- Number of children validation
+- Loading/submission feedback
+- Success message
+- Error message
+
+Successful enquiries are stored in MongoDB Atlas.
+
+## Backend
+
+The project uses the following Next.js API route:
+
+```text
+POST /api/enquiry
+
+Database
+
+MongoDB Atlas is used for database persistence.
+
+Mongoose is used for database connection and enquiry modeling.
+
+Enquiries are stored in the:
+
+enquiries
+
+collection.
+
+Each enquiry contains:
+
+Full name
+Country code
+Phone
+Email
+Travel date
+Number of people
+Hotel category
+Number of children
+Created timestamp
+Updated timestamp
+Environment Variables
+
+Create a .env.local file in the project root:
+
+MONGODB_URI=your_mongodb_connection_string
+
+Do not commit real database credentials to GitHub.
+
+Local Setup
+
+Clone the repository:
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+Go to the project directory:
+
+cd travel-unbounded
+
+Install dependencies:
+
+npm install
+
+Create .env.local and add:
+
+MONGODB_URI=your_mongodb_connection_string
+
+Start the development server:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the application:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
+Project Structure
+travel-unbounded/
+│
+├── app/
+│   ├── api/
+│   │   └── enquiry/
+│   │       └── route.ts
+│   │
+│   ├── about/
+│   │   └── page.tsx
+│   │
+│   ├── contact/
+│   │   └── page.tsx
+│   │
+│   ├── page.tsx
+│   ├── layout.tsx
+│   └── globals.css
+│
+├── data/
+│   └── destinations.ts
+│
+├── lib/
+│   └── mongodb.ts
+│
+├── models/
+│   └── Enquiry.ts
+│
+├── public/
+│   └── images/
+│
+├── .env.local
+├── package.json
+├── tsconfig.json
+└── README.md
+Destination Data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Destination information is stored locally in:
 
-## Learn More
+data/destinations.ts
 
-To learn more about Next.js, take a look at the following resources:
+The destination data includes:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+id
+name
+country
+image
+description
+price
+category
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The destinations are divided into:
 
-## Deploy on Vercel
+India
+International
+Validation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The enquiry API performs server-side validation for:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Required fields
+Email format
+Contact number
+Travel date
+Number of people
+Number of children
+Hotel category
+
+Invalid submissions return an appropriate error response.
+
+SEO
+
+Basic SEO metadata has been added to the website pages, including:
+
+Page title
+Meta description
+
+This helps improve page identification and search engine visibility.
+
+Responsive Design
+
+The website is designed to work across:
+
+Desktop
+Tablet
+Mobile
+
+Tailwind CSS responsive utility classes are used throughout the application.
+
+Assumptions
+Destination information and pricing are static/dummy data.
+Destination images are sourced from free-to-use image resources.
+No real inventory system is implemented.
+No payment gateway is implemented.
+The enquiry form is a lead/enquiry form rather than a real-time booking system.
+MongoDB Atlas is used for data persistence.
+The project is intended as a Phase 1 assignment implementation.
+Future Improvements
+Admin dashboard for managing enquiries
+Admin authentication
+Email notifications after enquiry submission
+Individual destination detail pages
+Real-time availability
+Online payment integration
+User authentication
+Production-level database security
+Enquiry management system
+Security
+
+Database credentials and other environment secrets must not be committed to GitHub.
+
+The following file should remain private:
+
+.env.local
+
+Only placeholder environment variables should be included in documentation.
+
+Deployment
+
+The application can be deployed using Vercel or another free hosting platform supporting Next.js.
+
+Before deployment:
+
+Add the production MongoDB connection string to the hosting provider's environment variables.
+Do not upload .env.local to GitHub.
+Build and deploy the application.
+Test all pages on the deployed URL.
+Submit a test enquiry.
+Verify that the enquiry is stored in MongoDB Atlas.
+Assignment Status
+
+The Phase 1 core requirements have been implemented:
+
+Home page
+About page
+Contact/enquiry page
+Destination sections
+Destination data
+Client-side validation
+Server-side validation
+Next.js API route
+MongoDB Atlas integration
+Enquiry persistence
+Success and error feedback
+Responsive UI
+SEO metadata
+Author
+
+Travel Unbounded - Full Stack Web Developer Assignment (Phase 1)
